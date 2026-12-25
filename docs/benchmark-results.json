@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-28T14:33:56.020Z",
+    "build": "production release (vite build)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "platform": "win32 10.0.20348",
+    "cpuCount": 32,
+    "systemMemoryGB": 63.5,
+    "gpuRenderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "devicePixelRatio": 1,
+    "recordCount": 10000,
+    "scenario": "scripted session: scroll sweep (virtualized 10000-row list), sidebar 180ms, detail 180ms, modal 150ms, search typing; headless; wallStartup=1738ms",
+    "headless": true
+  },
+  "snapshot": {
+    "startup": {
+      "appReadyMs": 1687.5,
+      "firstContentfulPaintMs": 916,
+      "domContentLoadedMs": 113.10000002384186,
+      "loadMs": 113.30000007152557,
+      "timeOrigin": 1795876426411.4
+    },
+    "frames": {
+      "estimatedRefreshHz": 62.5,
+      "expectedFrameMs": 16,
+      "totalFrames": 446,
+      "droppedFrames": 8,
+      "droppedRatio": 0.017937219730941704,
+      "fps": 62.281043207473594,
+      "frameTime": {
+        "p50": 16,
+        "p95": 16.600000000000364,
+        "p99": 32.90000000000009,
+        "max": 193.5,
+        "mean": 17.048878923766825,
+        "count": 446
+      },
+      "p95InteractionFrameMs": 16.600000000000364,
+      "frameBudgetMs": 16,
+      "meetingBudget": false
+    },
+    "searchLatency": {
+      "p50": 4.299999952316284,
+      "p95": 42.10000002384186,
+      "p99": 42.10000002384186,
+      "max": 42.10000002384186,
+      "mean": 7.3117647241143615,
+      "count": 17
+    },
+    "scroll": {
+      "frameTime": {
+        "p50": 16,
+        "p95": 16.59999999999991,
+        "p99": 16.700000000000273,
+        "max": 32.90000000000009,
+        "mean": 16.23306451612903,
+        "count": 248
+      },
+      "scrollEvents": 240,
+      "droppedDuringScroll": 2
+    },
+    "longTasks": [],
+    "memory": {
+      "usedJSHeapSize": 20564046,
+      "totalJSHeapSize": 50676606,
+      "jsHeapSizeLimit": 4395630592,
+      "deviceMemoryGB": 32,
+      "userAgentSpecificTotal": null
+    },
+    "reactRenders": {
+      "commits": 112,
+      "totalActualDurationMs": 221.50000047683716,
+      "slowestById": {
+        "credential-list": 7.399999976158142,
+        "app": 7.899999976158142
+      },
+      "p95ActualDurationMs": 4.600000023841858,
+      "lastById": {
+        "credential-list": 4.399999976158142,
+        "app": 4.600000023841858
+      }
+    }
+  },
+  "wallStartupMs": 1738
+}

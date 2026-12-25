@@ -1,0 +1,153 @@
+/* ============================================================
+ * SecureVault design tokens.
+ * Premium, simpler/flatter, high-contrast. Themeable: dark + light + system.
+ * Motion tokens are theme-independent.
+ * ============================================================ */
+
+/* Shared (non-color) tokens */
+:root {
+  /* Radii — simpler/flatter: tighter */
+  --sv-radius-sm: 4px;
+  --sv-radius-md: 6px; /* CoreUI .375rem */
+  --sv-radius-lg: 8px;
+  --sv-radius-xl: 12px;
+
+  /* Spacing — compact density */
+  --sv-space-1: 4px;
+  --sv-space-2: 8px;
+  --sv-space-3: 12px;
+  --sv-space-4: 16px;
+  --sv-space-5: 20px;
+  --sv-space-6: 24px;
+  --sv-space-8: 32px;
+
+  /* Layout — compact density */
+  --sv-sidebar-width: 232px;
+  --sv-detail-width: 352px;
+  --sv-titlebar-height: 42px;
+  --sv-row-height: 48px; /* compact rows; virtualizer matches */
+
+  /* Shadows — simpler/flatter, never animated */
+  --sv-shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.18);
+  --sv-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.22);
+  --sv-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.32);
+
+  /* Typography — readable */
+  --sv-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI",
+    system-ui, sans-serif;
+  --sv-font-mono: "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --sv-text-xs: 11px;
+  --sv-text-sm: 12px;
+  --sv-text-base: 13px;
+  --sv-text-md: 14px;
+  --sv-text-lg: 16px;
+  --sv-text-xl: 20px;
+
+  /* ============ MOTION SPECIFICATIONS (Section 2) ============ */
+  --motion-sidebar: 180ms;
+  --motion-detail: 180ms;
+  --motion-modal: 150ms;
+  --motion-page: 200ms;
+  --motion-hover: 100ms;
+  --motion-press: 80ms;
+  --motion-search: 120ms;
+
+  /* Smooth easing curves; no excessive bounce. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Frame budgets for reference (Section 5); measured, never assumed. */
+  --frame-budget-120hz: 8.33ms;
+  --frame-budget-60hz: 16.67ms;
+}
+
+/* ================= DARK THEME (default) ================= */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sv-bg: #0c0e11;
+  --sv-bg-subtle: #101318;
+  --sv-surface: #14171d;
+  --sv-surface-raised: #191d24;
+  --sv-surface-overlay: #1f242d;
+  --sv-surface-hover: rgba(255, 255, 255, 0.05);
+  --sv-surface-active: rgba(255, 255, 255, 0.08);
+
+  /* Borders — simpler/flatter but still separating; higher contrast */
+  --sv-border: rgba(255, 255, 255, 0.10);
+  --sv-border-strong: rgba(255, 255, 255, 0.18);
+  --sv-separator: rgba(255, 255, 255, 0.07);
+
+  /* Text — high contrast */
+  --sv-text: #f3f4f6;
+  --sv-text-secondary: #b6bcc7;
+  --sv-text-tertiary: #828a99; /* AA on dark surfaces */
+  --sv-text-inverse: #0c0e11;
+
+  /* Accent — premium indigo (different from 1Password blue) */
+  --sv-accent: #5856d6;
+  --sv-accent-hover: #4f4ccb;
+  --sv-accent-press: #4645ab;
+  --sv-accent-subtle: rgba(88, 86, 214, 0.16);
+  --sv-accent-text: #a5a8ff;
+  --sv-selection: rgba(88, 86, 214, 0.22);
+  --sv-focus-ring: rgba(88, 86, 214, 0.55);
+
+  /* Semantic */
+  --sv-success: #34d399;
+  --sv-success-subtle: rgba(52, 211, 153, 0.16);
+  --sv-warning: #fbbf24;
+  --sv-warning-subtle: rgba(251, 191, 36, 0.16);
+  --sv-danger: #f87171;
+  --sv-danger-subtle: rgba(248, 113, 113, 0.16);
+}
+
+/* ================= LIGHT THEME (CoreUI) ================= */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* CoreUI light body + surfaces */
+  --sv-bg: #f3f4f7;
+  --sv-bg-subtle: #ffffff;
+  --sv-surface: #ffffff;
+  --sv-surface-raised: #ffffff;
+  --sv-surface-overlay: #e7eaee;
+  --sv-surface-hover: rgba(15, 17, 22, 0.04);
+  --sv-surface-active: rgba(15, 17, 22, 0.07);
+
+  /* CoreUI borders: #dbdfe6 + translucent #3148702d; flat (no shadow) */
+  --sv-border: #dbdfe6;
+  --sv-border-strong: #cfd4de;
+  --sv-separator: #e7eaee;
+
+  /* CoreUI text emphasis scale */
+  --sv-text: #252b36;
+  --sv-text-secondary: #4a566d;
+  --sv-text-tertiary: #6d7d9c; /* AA on light */
+  --sv-text-inverse: #ffffff;
+
+  /* CoreUI primary indigo #5856d6 */
+  --sv-accent: #5856d6;
+  --sv-accent-hover: #4f4ccb;
+  --sv-accent-press: #4645ab;
+  --sv-accent-subtle: #cfc7f3;
+  --sv-accent-text: #3634a3;
+  --sv-selection: rgba(88, 86, 214, 0.12);
+  --sv-focus-ring: rgba(88, 86, 214, 0.45);
+
+  /* CoreUI semantic */
+  --sv-success: #1b9e3e;
+  --sv-success-subtle: #cbedd6;
+  --sv-warning: #b45309;
+  --sv-warning-subtle: #feecc5;
+  --sv-danger: #e55353;
+  --sv-danger-subtle: #f9d4d4;
+
+  /* CoreUI flat: minimal shadow */
+  --sv-shadow-sm: 0 1px 1px rgba(8, 10, 12, 0.07);
+  --sv-shadow-md: 0 6px 18px rgba(8, 10, 12, 0.10);
+  --sv-shadow-lg: 0 18px 48px rgba(8, 10, 12, 0.16);
+}

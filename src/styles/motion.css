@@ -1,0 +1,54 @@
+/* ============ MOTION LAYER ============
+ * Rules (Section 1 & 4):
+ *  - Animate ONLY transform + opacity.
+ *  - CSS transitions for simple interactions; Framer Motion for complex.
+ *  - Native browser scheduling (rAF); no JS layout reads in animation loops.
+ *  - Never animate width/height/top/left/box-shadow/blur continuously.
+ *  - will-change only where justified (applied transiently, removed after).
+ *  - Respect prefers-reduced-motion AND app-level reduced-motion.
+ */
+
+/* Reduced-motion: system preference (Section 6) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reduced-motion: app-level toggle on <html data-reduced-motion="true"> */
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* --- Reusable keyframes (transform/opacity only) --- */
+@keyframes sv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sv-rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sv-pop-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Search results — 120ms (Section 2) */
+.sv-search-results {
+  animation: sv-rise-in var(--motion-search) var(--ease-out) both;
+}
+/* Re-triggered per result set (keyed); opacity-only, transform-safe. */
+.sv-results-anim {
+  animation: sv-fade-in var(--motion-search) var(--ease-out) both;
+}
